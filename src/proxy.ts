@@ -45,9 +45,9 @@ export async function proxy(request: NextRequest) {
   const isAdminRoute = pathname.startsWith("/admin");
   const isLoginRoute = pathname === "/admin/login";
 
-  // For public customer routes, do not make any network auth call
-  if (!isAdminRoute) {
-    return response;
+  // Customer Storefront: block all /admin routes with 404 Not Found
+  if (isAdminRoute) {
+    return NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
   }
 
   const {

@@ -178,13 +178,6 @@ export function StoreFooter() {
           <p>
             © {new Date().getFullYear()} {settings.shop_name}. All rights reserved.
           </p>
-          <Link
-            href="/admin/login"
-            className="inline-flex items-center gap-1.5 text-[#e5c158] hover:underline"
-          >
-            <Lock className="h-3.5 w-3.5" />
-            Shop Owner Login
-          </Link>
         </div>
       </div>
     </footer>
