@@ -52,8 +52,8 @@ export function AdminShell({
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navContent = (
-    <div className="flex h-full flex-col bg-[#14452f] text-[#faf6ec]">
-      <div className="border-b border-white/10 p-5">
+    <div className="flex h-full flex-col bg-gradient-to-b from-[#14452f] via-[#0f3624] to-[#092317] text-[#faf6ec] border-r border-[#d4a017]/25 shadow-[8px_0_28px_-10px_rgba(9,35,23,0.45)]">
+      <div className="border-b border-white/10 p-5 bg-white/[0.02]">
         <BalajiBranding
           shopName={settings.shop_name}
           imageUrl={settings.balaji_image_url || settings.logo_url}
@@ -61,7 +61,7 @@ export function AdminShell({
         />
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+      <nav className="flex-1 space-y-1.5 overflow-y-auto p-3.5">
         {ADMIN_NAV.map((item) => {
           const baseHref = item.href.split("#")[0];
           const active = pathname === baseHref && !item.href.includes("#general");
@@ -71,10 +71,10 @@ export function AdminShell({
               href={item.href}
               onClick={() => setSidebarOpen(false)}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
+                "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-150",
                 active
-                  ? "bg-[#d4a017] text-[#1f2421] font-bold shadow-xs"
-                  : "text-[#e4dcc8] hover:bg-white/10 hover:text-white"
+                  ? "bg-gradient-to-r from-[#f3cf68] to-[#d4a017] text-[#1f2421] font-bold shadow-[0_4px_12px_-2px_rgba(212,160,23,0.45),inset_0_1px_0_rgba(255,255,255,0.65)]"
+                  : "text-[#e4dcc8] hover:bg-white/10 hover:text-white hover:translate-x-0.5"
               )}
             >
               <item.icon className="h-4 w-4 shrink-0" />
@@ -143,7 +143,7 @@ export function AdminShell({
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-[#e4dcc8] bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-[#d4a017]/25 surface-glass px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -154,10 +154,10 @@ export function AdminShell({
               <Menu className="h-5 w-5" />
             </button>
             <div>
-              <p className="text-sm font-bold text-[#14452f]">
+              <p className="font-serif text-base font-bold text-[#14452f]">
                 {settings.shop_name} — Owner Admin
               </p>
-              <p className="text-[11px] text-[#5c635e] hidden sm:block">
+              <p className="text-[11px] font-medium text-[#5c635e] hidden sm:block">
                 Changes made here update the live customer storefront immediately
               </p>
             </div>

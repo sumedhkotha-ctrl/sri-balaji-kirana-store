@@ -42,21 +42,23 @@ export function StoreHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e4dcc8] bg-white/95 backdrop-blur-md shadow-xs">
+    <header className="sticky top-0 z-40 border-b border-[#d4a017]/30 surface-glass">
       {/* Top Announcement & Store Hours Strip */}
-      <div className="bg-[#14452f] text-[#faf6ec] text-xs">
+      <div className="bg-gradient-to-r from-[#0d3322] via-[#14452f] to-[#0f3d2e] text-[#faf6ec] text-xs border-b border-[#d4a017]/25">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
           <div className="flex items-center gap-2 min-w-0">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#e5c158]" />
-            <p className="truncate font-medium">
+            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#d4a017]/20 border border-[#d4a017]/40">
+              <Sparkles className="h-3 w-3 text-[#f3cf68]" />
+            </span>
+            <p className="truncate font-medium tracking-wide text-[#faf6ec]">
               {settings.announcement_active && settings.announcement_text
                 ? settings.announcement_text
                 : `${settings.shop_name} — ${settings.tagline}`}
             </p>
           </div>
           <div className="hidden md:flex items-center gap-4 shrink-0">
-            <span className="inline-flex items-center gap-1.5 text-[#f5edd6]">
-              <Clock className="h-3.5 w-3.5 text-[#e5c158]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-[#f5edd6] border border-white/10">
+              <Clock className="h-3 w-3 text-[#f3cf68]" />
               {settings.opening_hours_label}
             </span>
           </div>
@@ -145,11 +147,11 @@ export function StoreHeader() {
           <Link
             href="/cart"
             aria-label={`Shopping cart with ${totalCartItems} items`}
-            className="relative inline-flex items-center gap-2 rounded-xl bg-[#14452f] px-3.5 py-2 text-sm font-semibold text-[#faf6ec] shadow-sm transition hover:bg-[#0f3624]"
+            className="relative inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#1a593c] to-[#113b28] border border-[#0b291b] px-3.5 py-2 text-sm font-semibold text-[#faf6ec] shadow-[0_3px_0_0_#0b291b,0_6px_14px_-4px_rgba(20,69,47,0.35)] transition hover:from-[#1f6746] hover:to-[#14452f] active:translate-y-[1.5px] active:shadow-[0_1px_0_0_#0b291b]"
           >
-            <ShoppingCart className="h-4 w-4" />
+            <ShoppingCart className="h-4 w-4 text-[#f3cf68]" />
             <span className="hidden sm:inline">Cart</span>
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#d4a017] px-1.5 text-xs font-bold text-[#1f2421]">
+            <span className="font-numeric inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-b from-[#f3cf68] to-[#d4a017] px-1.5 text-xs font-bold text-[#1f2421] shadow-xs">
               {totalCartItems}
             </span>
           </Link>

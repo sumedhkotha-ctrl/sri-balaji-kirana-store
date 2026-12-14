@@ -22,7 +22,7 @@ export function StoreFooter() {
   );
 
   return (
-    <footer className="border-t-4 border-[#d4a017]/70 bg-[#14452f] text-[#faf6ec]">
+    <footer className="border-t-4 border-[#d4a017]/80 bg-gradient-to-b from-[#14452f] via-[#103826] to-[#0a2418] text-[#faf6ec] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         {/* Brand Column */}
         <div className="space-y-4">

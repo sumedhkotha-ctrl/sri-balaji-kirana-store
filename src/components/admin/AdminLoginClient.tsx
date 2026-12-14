@@ -8,6 +8,7 @@ import { ArrowLeft, Loader2, Lock, ShieldAlert } from "lucide-react";
 import { BalajiBranding } from "@/components/brand/BalajiBranding";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Tilt3DCard } from "@/components/ui/Tilt3DCard";
 import { loginAdminAction } from "@/app/admin/actions";
 import { createClient } from "@/lib/supabase/client";
 import type { StoreSettings } from "@/types/database";
@@ -87,17 +88,20 @@ export function AdminLoginClient({
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-[#faf6ec] to-[#f2e8cf] px-4 py-12">
-      <div className="w-full max-w-md space-y-6">
+    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(212,160,23,0.18),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(20,69,47,0.16),_transparent_55%),linear-gradient(180deg,#faf6ec_0%,#efe3c4_100%)] px-4 py-12">
+      <div className="perspective-stage w-full max-w-md space-y-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14452f] hover:underline"
+          className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#14452f] border border-[#d4a017]/30 shadow-xs hover:bg-white transition"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Customer Website
         </Link>
 
-        <div className="rounded-3xl border border-[#d4a017]/50 bg-white p-7 sm:p-8 shadow-xl space-y-6">
+        <Tilt3DCard
+          maxTilt={4}
+          className="rounded-3xl border-2 border-[#d4a017]/55 bg-gradient-to-b from-white to-[#fffdf7] p-7 sm:p-8 shadow-[0_24px_54px_-16px_rgba(20,69,47,0.28),0_10px_24px_-10px_rgba(212,160,23,0.25)] space-y-6"
+        >
           <BalajiBranding
             shopName={settings.shop_name}
             tagline={settings.tagline}
@@ -173,7 +177,7 @@ export function AdminLoginClient({
             Protected by Supabase Authentication & Row Level Security. Public
             registration is disabled.
           </p>
-        </div>
+        </Tilt3DCard>
       </div>
     </div>
   );

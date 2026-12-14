@@ -108,7 +108,10 @@ export function DashboardOverviewClient({
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#14452f]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b45309]">
+            Live Operations Control
+          </p>
+          <h1 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#14452f] tracking-tight">
             Store Dashboard Overview
           </h1>
           <p className="text-sm text-[#5c635e] mt-0.5">
@@ -117,12 +120,16 @@ export function DashboardOverviewClient({
         </div>
 
         {/* Quick Online/Offline Toggle */}
-        <div className="flex items-center gap-3 rounded-2xl border border-[#e4dcc8] bg-white px-4 py-3 shadow-xs">
-          <Power
-            className={`h-5 w-5 ${
-              isOnline ? "text-emerald-700" : "text-red-600"
+        <div className="card-3d flex items-center gap-3 rounded-2xl px-4 py-3">
+          <span
+            className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+              isOnline
+                ? "bg-emerald-100 text-emerald-700"
+                : "bg-red-100 text-red-600"
             }`}
-          />
+          >
+            <Power className="h-5 w-5" />
+          </span>
           <div>
             <p className="text-xs font-bold text-[#14452f]">
               Accept Online Orders
@@ -147,54 +154,62 @@ export function DashboardOverviewClient({
             label: "Total Products",
             value: stats.totalProducts,
             icon: Package,
-            tone: "text-[#14452f] bg-[#f5edd6]",
+            tone: "text-[#f3cf68] bg-gradient-to-br from-[#14452f] to-[#0d3322]",
+            accent: "border-t-2 border-t-[#14452f]",
           },
           {
             label: "Active In Stock",
             value: stats.activeProducts,
             icon: CheckCircle2,
-            tone: "text-emerald-700 bg-emerald-50",
+            tone: "text-white bg-gradient-to-br from-[#0f766e] to-[#115e59]",
+            accent: "border-t-2 border-t-[#0f766e]",
           },
           {
             label: "Out of Stock",
             value: stats.outOfStockProducts,
             icon: PackageX,
-            tone: "text-red-700 bg-red-50",
+            tone: "text-white bg-gradient-to-br from-[#dc2626] to-[#991b1b]",
+            accent: "border-t-2 border-t-[#dc2626]",
           },
           {
             label: "Low Stock Alerts",
             value: stats.lowStockProducts.length,
             icon: AlertTriangle,
-            tone: "text-amber-700 bg-amber-50",
+            tone: "text-white bg-gradient-to-br from-[#c2410c] to-[#9a3412]",
+            accent: "border-t-2 border-t-[#c2410c]",
           },
           {
             label: "Total Categories",
             value: stats.totalCategories,
             icon: FolderTree,
-            tone: "text-[#926c0c] bg-[#fef3c7]",
+            tone: "text-[#1f2421] bg-gradient-to-br from-[#f3cf68] to-[#d4a017]",
+            accent: "border-t-2 border-t-[#d4a017]",
           },
           {
             label: "Store Status",
             value: isOnline ? "ONLINE" : "OFFLINE",
             icon: Power,
             tone: isOnline
-              ? "text-emerald-700 bg-emerald-50"
-              : "text-red-700 bg-red-50",
+              ? "text-white bg-gradient-to-br from-[#16a34a] to-[#15803d]"
+              : "text-white bg-gradient-to-br from-[#dc2626] to-[#991b1b]",
+            accent: isOnline
+              ? "border-t-2 border-t-[#16a34a]"
+              : "border-t-2 border-t-[#dc2626]",
           },
         ].map((card) => (
           <div
             key={card.label}
-            className="rounded-2xl border border-[#e4dcc8] bg-white p-4 shadow-xs"
+            className={`card-3d rounded-2xl p-4 ${card.accent}`}
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#5c635e]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5c635e]">
                 {card.label}
               </span>
-              <span className={`rounded-lg p-1.5 ${card.tone}`}>
+              <span className={`rounded-xl p-2 shadow-sm ${card.tone}`}>
                 <card.icon className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-2 text-2xl font-extrabold text-[#14452f]">
+            <p className="font-numeric mt-2.5 text-2xl font-bold text-[#14452f]">
               {card.value}
             </p>
           </div>
@@ -203,9 +218,9 @@ export function DashboardOverviewClient({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Inventory by Category Chart */}
-        <section className="lg:col-span-6 rounded-2xl border border-[#e4dcc8] bg-white p-6 shadow-xs space-y-4">
+        <section className="lg:col-span-6 card-3d rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#14452f]">
+            <h2 className="font-serif text-lg font-bold text-[#14452f]">
               Products by Category
             </h2>
             <Link
@@ -221,38 +236,46 @@ export function DashboardOverviewClient({
               No categories or products found yet.
             </p>
           ) : (
-            <div className="space-y-3">
-              {stats.categoryBreakdown.map((item) => (
-                <div key={item.id} className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#1f2421]">
-                      {item.name}
-                    </span>
-                    <span className="font-bold text-[#14452f]">
-                      {item.count} items
-                    </span>
+            <div className="space-y-3.5">
+              {stats.categoryBreakdown.map((item, idx) => {
+                const barGradients = [
+                  "from-[#14452f] to-[#1f6746]",
+                  "from-[#d4a017] to-[#e5b324]",
+                  "from-[#0f766e] to-[#14b8a6]",
+                  "from-[#c2410c] to-[#ea580c]",
+                ];
+                return (
+                  <div key={item.id} className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[#1f2421]">
+                        {item.name}
+                      </span>
+                      <span className="font-numeric font-bold text-[#14452f]">
+                        {item.count} items
+                      </span>
+                    </div>
+                    <div className="h-3 w-full overflow-hidden rounded-full bg-[#f5edd6] shadow-inner">
+                      <div
+                        className={`h-full rounded-full bg-gradient-to-r ${barGradients[idx % barGradients.length]} shadow-xs`}
+                        style={{
+                          width: `${Math.max(
+                            6,
+                            Math.round((item.count / maxCategoryCount) * 100)
+                          )}%`,
+                        }}
+                      />
+                    </div>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#f5edd6]">
-                    <div
-                      className="h-full rounded-full bg-[#14452f]"
-                      style={{
-                        width: `${Math.max(
-                          6,
-                          Math.round((item.count / maxCategoryCount) * 100)
-                        )}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
 
         {/* Low Stock Alert List */}
-        <section className="lg:col-span-6 rounded-2xl border border-[#e4dcc8] bg-white p-6 shadow-xs space-y-4">
+        <section className="lg:col-span-6 card-3d rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#14452f]">
+            <h2 className="font-serif text-lg font-bold text-[#14452f]">
               Low Stock Warnings
             </h2>
             <Link
@@ -292,11 +315,11 @@ export function DashboardOverviewClient({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Recent WhatsApp Order Intents */}
-        <section className="lg:col-span-7 rounded-2xl border border-[#e4dcc8] bg-white p-6 shadow-xs space-y-4">
+        <section className="lg:col-span-7 card-3d rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShoppingBag className="h-4 w-4 text-[#14452f]" />
-              <h2 className="text-base font-bold text-[#14452f]">
+              <h2 className="font-serif text-lg font-bold text-[#14452f]">
                 Recent WhatsApp Order Intents
               </h2>
             </div>
@@ -321,14 +344,16 @@ export function DashboardOverviewClient({
                 >
                   <div>
                     <p className="font-bold text-[#14452f]">
-                      {order.order_number} — {order.customer_name}
+                      <span className="font-numeric">{order.order_number}</span> —{" "}
+                      {order.customer_name}
                     </p>
                     <p className="text-xs text-[#5c635e]">
-                      {order.item_count} items • {order.customer_phone}
+                      <span className="font-numeric">{order.item_count}</span> items •{" "}
+                      <span className="font-numeric">{order.customer_phone}</span>
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-bold text-[#14452f]">
+                    <span className="font-numeric font-bold text-[#14452f]">
                       {formatINR(order.total_amount)}
                     </span>
                     <Badge variant="gold">
@@ -342,11 +367,11 @@ export function DashboardOverviewClient({
         </section>
 
         {/* Recent Inventory Activity */}
-        <section className="lg:col-span-5 rounded-2xl border border-[#e4dcc8] bg-white p-6 shadow-xs space-y-4">
+        <section className="lg:col-span-5 card-3d rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Boxes className="h-4 w-4 text-[#14452f]" />
-              <h2 className="text-base font-bold text-[#14452f]">
+              <h2 className="font-serif text-lg font-bold text-[#14452f]">
                 Recent Inventory Changes
               </h2>
             </div>

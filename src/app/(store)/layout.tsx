@@ -9,6 +9,7 @@ import { StoreHeader } from "@/components/store/StoreHeader";
 import { OfflineNoticeBanner } from "@/components/store/OfflineNoticeBanner";
 import { StoreFooter } from "@/components/store/StoreFooter";
 import { MobileFloatingCart } from "@/components/store/MobileFloatingCart";
+import { CinematicBackdrop } from "@/components/store/CinematicBackdrop";
 
 export const dynamic = "force-dynamic";
 
@@ -30,10 +31,11 @@ export default async function StoreLayout({
       initialProducts={products}
       isConfigured={isConfigured}
     >
-      <div className="flex min-h-screen flex-col bg-[#faf6ec]">
+      <div className="relative flex min-h-screen flex-col bg-[#faf6ec]">
+        <CinematicBackdrop />
         <StoreHeader />
         <OfflineNoticeBanner />
-        <main className="flex-1">{children}</main>
+        <main className="relative z-10 flex-1">{children}</main>
         <MobileFloatingCart />
         <StoreFooter />
       </div>
