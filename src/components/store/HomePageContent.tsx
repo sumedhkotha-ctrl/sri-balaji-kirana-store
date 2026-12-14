@@ -172,14 +172,15 @@ export function HomePageContent() {
               maxTilt={5}
               className="relative w-full overflow-hidden rounded-3xl border-2 border-[#d4a017]/60 bg-gradient-to-b from-white to-[#fcf7eb] p-3 shadow-[0_22px_50px_-15px_rgba(20,69,47,0.28),0_10px_24px_-10px_rgba(212,160,23,0.28)]"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#e4dcc8]">
-                <Image
-                  src="/images/hero-kirana.jpg"
-                  alt="Authentic Indian grocery spices, grains, and staples at Sri Balaji Kirana"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#e4dcc8] bg-[#202820]">
+                <video
+                  src="/videos/hero-grocery.mp4"
+                  poster="/images/hero-kirana.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b2c1d]/85 via-[#14452f]/15 to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">

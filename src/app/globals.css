@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf6ec;
-  --foreground: #1f2421;
-  --card: #ffffff;
-  --card-foreground: #1f2421;
-  --primary: #14452f;
-  --primary-deep: #0b2c1d;
-  --primary-foreground: #faf6ec;
-  --secondary: #f5edd6;
-  --secondary-foreground: #14452f;
-  --accent: #d4a017;
-  --accent-warm: #e88d14;
-  --accent-foreground: #1f2421;
+  --background: #FAF9F4;
+  --foreground: #202820;
+  --card: #FFFFFF;
+  --card-foreground: #202820;
+  --primary: #176B45;
+  --primary-deep: #0f4d31;
+  --primary-foreground: #FFFFFF;
+  --secondary: #eef5ec;
+  --secondary-foreground: #176B45;
+  --accent: #72B85A;
+  --accent-warm: #72B85A;
+  --accent-foreground: #FFFFFF;
   --spice: #c2410c;
-  --teal: #0f766e;
-  --muted: #f2ece0;
-  --muted-foreground: #5c635e;
-  --border: #e4dcc8;
-  --success: #15803d;
+  --teal: #176B45;
+  --muted: #f1efe6;
+  --muted-foreground: #525c53;
+  --border: #e2e0d5;
+  --success: #176B45;
   --warning: #d97706;
   --destructive: #dc2626;
 }
@@ -40,9 +40,10 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-destructive: var(--destructive);
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-promo: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
