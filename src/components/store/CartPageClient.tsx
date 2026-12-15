@@ -402,7 +402,7 @@ export function CartPageClient() {
                       : "border-[#e4dcc8] bg-white text-[#4b524d] hover:bg-[#faf6ec]"
                   }`}
                 >
-                  <span>Online Payment through Razorpay (Demo)</span>
+                  <span>Pay Online</span>
                   {paymentMethod === "razorpay_demo" && <CheckCircle2 className="h-4 w-4 text-[#1d4ed8]" />}
                 </button>
               </div>
@@ -430,8 +430,8 @@ export function CartPageClient() {
               >
                 <MessageCircle className="h-5 w-5" />
                 {paymentMethod === "razorpay_demo" && !razorpayPaymentId
-                  ? "Pay Online (Razorpay Demo)"
-                  : "Proceed to WhatsApp Order"}
+                  ? "Pay Online"
+                  : "Proceed to Order"}
                 Order via WhatsApp
               </Button>
             )}
