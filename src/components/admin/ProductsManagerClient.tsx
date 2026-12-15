@@ -597,7 +597,7 @@ export function ProductsManagerClient({
                 </div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#14452f]">
-                    Featured on Homepage
+                    Best Seller (Featured on Homepage)
                   </span>
                   <Switch
                     checked={form.is_featured}

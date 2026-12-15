@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Minus, Plus, ShoppingBasket, Sparkles, Tag } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { Badge } from "@/components/ui/badge";
@@ -16,7 +16,6 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { settings, addToCart, updateQuantity, getItemQuantity } = useStore();
-  const shouldReduceMotion = useReducedMotion();
   const cartQty = getItemQuantity(product.id);
   const isAvailable = product.is_available && product.stock_quantity > 0;
   const isLowStock =
@@ -39,28 +38,17 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <motion.article
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      whileHover={
-        shouldReduceMotion
-          ? undefined
-          : {
-              y: -5,
-              rotateX: 2,
-              rotateY: -2,
-              transition: { type: "spring", stiffness: 280, damping: 22 },
-            }
-      }
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      style={{ transformPerspective: 1000 }}
+      transition={{ duration: 0.25 }}
       className={cn(
-        "group card-3d flex flex-col overflow-hidden rounded-2xl transition-shadow duration-300 hover:shadow-xl",
+        "group flex flex-col overflow-hidden rounded-2xl border border-[#e4dcc8] bg-white shadow-xs transition-all hover:shadow-md hover:border-[#d4a017]/60",
         !isAvailable && "opacity-85"
       )}
     >
       {/* Image Container */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#faf6ec] to-[#f1e6ca]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#faf6ec]">
         <Image
           src={imageSrc}
           alt={product.name}
@@ -68,26 +56,25 @@ export function ProductCard({ product }: ProductCardProps) {
           loading="lazy"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className={cn(
-            "object-cover transition-transform duration-500 ease-out group-hover:scale-108",
+            "object-cover transition-transform duration-300 group-hover:scale-105",
             !isAvailable && "grayscale-[35%]"
           )}
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         {/* Badges */}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {product.is_special_offer && (
-            <Badge variant="spice" className="shadow-sm">
+            <Badge variant="gold" className="shadow-xs">
               <Tag className="h-3 w-3" />
               {hasDiscount && discountPercent > 0
                 ? `${discountPercent}% OFF`
                 : "Special Offer"}
             </Badge>
           )}
-          {product.is_featured && !product.is_special_offer && (
-            <Badge variant="gold" className="shadow-sm">
-              <Sparkles className="h-3 w-3 text-[#92400e]" />
-              Popular
+          {product.is_featured && (
+            <Badge variant="default" className="shadow-xs">
+              <Sparkles className="h-3 w-3 text-[#e5c158]" />
+              Best Seller
             </Badge>
           )}
         </div>
@@ -95,15 +82,15 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Availability Pill */}
         <div className="absolute right-3 top-3">
           {!isAvailable ? (
-            <Badge variant="destructive" className="shadow-sm">
+            <Badge variant="destructive" className="shadow-xs">
               Out of Stock
             </Badge>
           ) : isLowStock ? (
-            <Badge variant="warning" className="shadow-sm">
+            <Badge variant="warning" className="shadow-xs">
               Only {product.stock_quantity} left
             </Badge>
           ) : (
-            <Badge variant="success" className="shadow-sm">
+            <Badge variant="success" className="shadow-xs">
               In Stock
             </Badge>
           )}
@@ -112,21 +99,21 @@ export function ProductCard({ product }: ProductCardProps) {
 
       {/* Content */}
       <div className="flex flex-1 flex-col p-4">
-        <div className="mb-1.5 flex items-center justify-between gap-2">
-          <span className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-[#b45309]">
+        <div className="mb-1 flex items-center justify-between gap-2">
+          <span className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#6b5a2b]">
             {product.category?.name ?? "Groceries"}
           </span>
-          <span className="font-numeric shrink-0 rounded-md border border-[#e4dcc8] bg-[#faf6ec] px-2 py-0.5 text-[11px] font-semibold text-[#14452f]">
+          <span className="shrink-0 rounded-md bg-[#f5edd6] px-2 py-0.5 text-xs font-semibold text-[#14452f]">
             {product.unit}
           </span>
         </div>
 
-        <h3 className="font-serif text-[17px] font-bold text-[#14452f] line-clamp-2 leading-snug tracking-tight">
+        <h3 className="text-base font-bold text-[#1f2421] line-clamp-2 leading-snug">
           {product.name}
         </h3>
 
         {product.description && (
-          <p className="mt-1.5 text-xs leading-relaxed text-[#5c635e] line-clamp-2">
+          <p className="mt-1 text-xs text-[#5c635e] line-clamp-2">
             {product.description}
           </p>
         )}
@@ -134,18 +121,16 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="mt-auto pt-4 flex items-end justify-between gap-2 border-t border-[#f2ece0]">
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="font-numeric text-lg font-bold text-[#14452f]">
+              <span className="text-lg font-extrabold text-[#14452f]">
                 {formatINR(product.price)}
               </span>
               {hasDiscount && (
-                <span className="font-numeric text-xs text-[#7c827d] line-through">
+                <span className="text-xs text-[#7c827d] line-through">
                   {formatINR(product.compare_at_price!)}
                 </span>
               )}
             </div>
-            <p className="text-[11px] font-medium text-[#5c635e]">
-              per {product.unit}
-            </p>
+            <p className="text-[11px] text-[#5c635e]">per {product.unit}</p>
           </div>
 
           {!settings.is_online ? (
