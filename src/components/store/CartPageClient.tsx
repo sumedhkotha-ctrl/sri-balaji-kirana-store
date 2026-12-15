@@ -348,25 +348,25 @@ export function CartPageClient() {
               </div>
               <div className="flex items-center justify-between text-sm text-[#4b524d]">
                 <span>Delivery Fee (Cash on Delivery)</span>
-                {cartTotalAmount > 999 ? (
+                {cartTotalAmount > 499 ? (
                   <span className="font-semibold text-emerald-700">₹0 (Free Delivery)</span>
                 ) : (
                   <span className="font-semibold text-[#1f2421]">₹30</span>
                 )}
               </div>
-              {cartTotalAmount <= 999 ? (
+              {cartTotalAmount <= 499 ? (
                 <p className="text-[11px] text-[#926c0c] bg-[#fef3c7]/60 rounded-lg px-2.5 py-1.5">
-                  Add {formatINR(1000 - cartTotalAmount)} more for <strong>Free Delivery</strong> (orders above ₹999).
+                  Add {formatINR(500 - cartTotalAmount)} more for <strong>Free Delivery</strong> (orders above ₹499).
                 </p>
               ) : (
                 <p className="text-[11px] text-emerald-700 bg-emerald-50 rounded-lg px-2.5 py-1.5">
-                  You unlocked <strong>Free Delivery</strong> on orders above ₹999!
+                  You unlocked <strong>Free Delivery</strong> on orders above ₹499!
                 </p>
               )}
               <div className="flex items-center justify-between border-t border-[#f2ece0] pt-3">
                 <p className="text-base font-bold text-[#14452f]">Total Amount</p>
                 <p className="text-2xl font-extrabold text-[#14452f]">
-                  {formatINR(cartTotalAmount + (cartTotalAmount > 999 ? 0 : 30))}
+                  {formatINR(cartTotalAmount + (cartTotalAmount > 499 ? 0 : 30))}
                 </p>
               </div>
             </div>

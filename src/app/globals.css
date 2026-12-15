@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf6ec;
-  --foreground: #1f2421;
-  --card: #ffffff;
-  --card-foreground: #1f2421;
-  --primary: #14452f;
-  --primary-foreground: #faf6ec;
-  --secondary: #f5edd6;
-  --secondary-foreground: #14452f;
-  --accent: #d4a017;
-  --accent-foreground: #1f2421;
-  --muted: #f2ece0;
-  --muted-foreground: #5c635e;
-  --border: #e4dcc8;
-  --success: #15803d;
-  --warning: #d97706;
-  --destructive: #dc2626;
+  --background: #F8F9FA;
+  --foreground: #111827;
+  --card: #FFFFFF;
+  --card-foreground: #111827;
+  --primary: #1B4332;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1F5F2;
+  --secondary-foreground: #1B4332;
+  --accent: #25D366;
+  --accent-foreground: #FFFFFF;
+  --muted: #F1F5F2;
+  --muted-foreground: #6B7280;
+  --border: #E5E7EB;
+  --success: #059669;
+  --warning: #D97706;
+  --destructive: #DC2626;
 }
 
 @theme inline {
@@ -36,8 +36,8 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-destructive: var(--destructive);
-  --font-sans: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", "Merriweather", Georgia, "Times New Roman", serif;
 }
 
 html {

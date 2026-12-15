@@ -84,7 +84,7 @@ export function AboutPageClient() {
             </div>
             <h3 className="text-base font-bold text-[#14452f]">Free Delivery</h3>
             <p className="text-sm text-[#5c635e]">
-              Free delivery on orders above ₹999.
+              Free delivery on orders above ₹499.
             </p>
           </div>
 
@@ -94,7 +94,7 @@ export function AboutPageClient() {
             </div>
             <h3 className="text-base font-bold text-[#14452f]">Local & Trusted</h3>
             <p className="text-sm text-[#5c635e]">
-              We deliver around Budhavilas, Jadirgutta. For orders of ₹999 or less, a delivery fee of ₹30 applies (Cash on Delivery).
+              We deliver around Budhavilas, Jadirgutta. For orders of ₹499 or less, a delivery fee of ₹30 applies (Cash on Delivery).
             </p>
           </div>
         </div>

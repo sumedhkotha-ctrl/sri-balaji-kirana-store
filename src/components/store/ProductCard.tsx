@@ -71,10 +71,10 @@ export function ProductCard({ product }: ProductCardProps) {
                 : "Special Offer"}
             </Badge>
           )}
-          {product.is_featured && !product.is_special_offer && (
+          {product.is_featured && (
             <Badge variant="default" className="shadow-xs">
               <Sparkles className="h-3 w-3 text-[#e5c158]" />
-              Popular
+              Best Seller
             </Badge>
           )}
         </div>

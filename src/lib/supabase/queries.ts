@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getStoreFallbackSettings, isSupabaseConfigured } from "@/lib/utils";
 import type {
@@ -21,10 +22,10 @@ function normalizeProduct(row: Record<string, unknown>): Product {
   };
 }
 
-export async function getStoreSettings(): Promise<{
+export const getStoreSettings = cache(async (): Promise<{
   settings: StoreSettings;
   isConfigured: boolean;
-}> {
+}> => {
   if (!isSupabaseConfigured()) {
     return { settings: getStoreFallbackSettings(), isConfigured: false };
   }
@@ -45,7 +46,7 @@ export async function getStoreSettings(): Promise<{
   }
 
   return { settings: data as StoreSettings, isConfigured: true };
-}
+});
 
 export async function getCategories(options?: {
   includeInactive?: boolean;
