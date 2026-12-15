@@ -63,7 +63,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {/* Badges */}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {product.is_special_offer && (
+          {(product.is_special_offer || (hasDiscount && discountPercent > 0)) && (
             <Badge variant="gold" className="shadow-xs">
               <Tag className="h-3 w-3" />
               {hasDiscount && discountPercent > 0
