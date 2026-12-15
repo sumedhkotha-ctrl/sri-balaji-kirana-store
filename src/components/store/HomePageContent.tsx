@@ -57,58 +57,56 @@ export function HomePageContent() {
 
   return (
     <div className="space-y-16 pb-20">
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#d4a017]/30 bg-[radial-gradient(ellipse_at_top_left,_rgba(212,160,23,0.16),_transparent_52%),radial-gradient(ellipse_at_bottom_right,_rgba(20,69,47,0.12),_transparent_55%),linear-gradient(135deg,#faf6ec_0%,#fffdf8_52%,#f3e9cc_100%)]">
-        {/* Subtle 3D Ambient Orbs */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#d4a017]/15 blur-3xl"
+      {/* 1. HERO SECTION (Full-bleed video background with text overlay) */}
+      <section className="relative flex min-h-[500px] lg:min-h-[560px] items-center overflow-hidden bg-[#143628] text-white">
+        {/* Background Video */}
+        <video
+          src="/videos/hero-grocery.mp4"
+          poster="/images/hero-kirana.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover"
         />
+        {/* Dark Organic Olive Gradient Overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#14452f]/10 blur-3xl"
+          className="absolute inset-0 bg-gradient-to-r from-[#143628]/95 via-[#182c22]/80 to-[#143628]/20"
         />
 
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
-          {/* Left Copy & Devotional Greeting */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="lg:col-span-7 space-y-6"
+            transition={{ duration: 0.4 }}
+            className="max-w-xl space-y-5"
           >
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Badge variant="gold" className="px-3 py-1 text-xs shadow-xs">
-                <Sparkles className="h-3.5 w-3.5" />
-                Traditional Trust • Modern Convenience
-              </Badge>
-              <Badge
-                variant={settings.is_online ? "success" : "destructive"}
-                className="px-3 py-1 text-xs shadow-xs"
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
+              <Sparkles className="h-3.5 w-3.5 text-[#f3cf68]" />
+              <span>Your Neighborhood Kirana Store</span>
+            </div>
+
+            <h1 className="font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl leading-[1.12]">
+              Your Everyday Groceries, Delivered to Your Door
+            </h1>
+
+            <p className="text-sm sm:text-base leading-relaxed text-[#e5e7eb]">
+              <strong className="text-white">{settings.shop_name}</strong> —{" "}
+              {settings.tagline}
+            </p>
+
+            <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/30 px-4 py-2 text-xs font-bold tracking-wide text-white backdrop-blur-xs">
+              <Truck className="h-4 w-4 text-[#f3cf68]" />
+              <span>FREE DELIVERY ON ORDERS ABOVE ₹499/-</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Button
+                asChild
+                size="lg"
+                className="rounded-xl bg-[#1B4332] px-6 text-white hover:bg-[#143628] border border-white/15"
               >
-                {settings.is_online
-                  ? "Open for WhatsApp Orders"
-                  : "Currently Offline"}
-              </Badge>
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="font-serif text-3xl font-extrabold tracking-tight text-[#14452f] sm:text-5xl leading-[1.12]">
-                Welcome to{" "}
-                <span className="bg-gradient-to-r from-[#14452f] via-[#1b5e40] to-[#926c0c] bg-clip-text text-transparent">
-                  {settings.shop_name}
-                </span>
-              </h1>
-              <p className="text-base sm:text-xl font-bold tracking-tight text-[#b45309]">
-                {settings.tagline}
-              </p>
-              <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#4b524d]">
-                {settings.description}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <Button asChild size="lg" className="rounded-xl px-7">
                 <Link href="/products">
                   Shop Now
                   <ArrowRight className="h-4 w-4" />
@@ -117,16 +115,8 @@ export function HomePageContent() {
               <Button
                 asChild
                 size="lg"
-                variant="secondary"
-                className="rounded-xl"
-              >
-                <Link href="/categories">Browse Categories</Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
                 variant="whatsapp"
-                className="rounded-xl"
+                className="rounded-xl px-6"
               >
                 <a
                   href={quickWhatsAppUrl}
@@ -134,81 +124,20 @@ export function HomePageContent() {
                   rel="noopener noreferrer"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  WhatsApp Us
+                  Order on WhatsApp
                 </a>
               </Button>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-[#d4a017]/25 text-xs sm:text-sm">
-              <div className="flex items-center gap-2 text-[#14452f] font-semibold">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#fef3c7] border border-[#d4a017]/40 text-[#92400e]">
-                  <BadgeCheck className="h-4 w-4" />
-                </span>
-                <span>Handpicked Grains & Dals</span>
-              </div>
-              <div className="flex items-center gap-2 text-[#14452f] font-semibold">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#ccfbf1] border border-[#0d9488]/30 text-[#115e59]">
-                  <Truck className="h-4 w-4" />
-                </span>
-                <span>Local Delivery & Pickup</span>
-              </div>
-              <div className="flex items-center gap-2 text-[#14452f] font-semibold col-span-2 sm:col-span-1">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#ffedd5] border border-[#ea580c]/30 text-[#9a3412]">
-                  <Clock className="h-4 w-4" />
-                </span>
-                <span>{settings.opening_hours_label}</span>
+            <div className="inline-flex items-center gap-3 rounded-xl border border-white/15 bg-black/25 px-4 py-2.5 text-xs text-white/90 backdrop-blur-xs">
+              <BadgeCheck className="h-4 w-4 text-[#f3cf68]" />
+              <div>
+                <p className="text-[11px] text-white/70">Everyday Essentials</p>
+                <p className="font-bold text-white">
+                  {products.length} products across {categories.length} categories
+                </p>
               </div>
             </div>
-          </motion.div>
-
-          {/* Right Devotional Branding + 3D Grocery Visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
-            className="lg:col-span-5 perspective-stage flex flex-col items-center gap-4"
-          >
-            <Tilt3DCard
-              maxTilt={5}
-              className="relative w-full overflow-hidden rounded-3xl border-2 border-[#d4a017]/60 bg-gradient-to-b from-white to-[#fcf7eb] p-3 shadow-[0_22px_50px_-15px_rgba(20,69,47,0.28),0_10px_24px_-10px_rgba(212,160,23,0.28)]"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#e4dcc8] bg-[#202820]">
-                <video
-                  src="/videos/hero-grocery.mp4"
-                  poster="/images/hero-kirana.jpg"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b2c1d]/85 via-[#14452f]/15 to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#f3cf68]">
-                      Fresh Everyday Essentials
-                    </p>
-                    <p className="font-serif text-base font-bold tracking-wide">
-                      {products.length > 0
-                        ? `${products.length}+ Quality Grocery Items`
-                        : "Quality Neighbourhood Groceries"}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-3 flex items-center justify-between gap-4 rounded-2xl border border-[#d4a017]/40 bg-gradient-to-r from-[#fffdf7] via-[#faf3df] to-[#f5edd6] p-3 shadow-inner">
-                <BalajiBranding
-                  shopName={settings.shop_name}
-                  tagline="Blessed Neighbourhood Service"
-                  imageUrl={settings.balaji_image_url || settings.logo_url}
-                  variant="header"
-                />
-                <span className="hidden sm:inline-block rounded-xl bg-gradient-to-r from-[#14452f] to-[#0f3624] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f3cf68] shadow-xs border border-[#d4a017]/30">
-                  Om Namo Venkatesaya
-                </span>
-              </div>
-            </Tilt3DCard>
           </motion.div>
         </div>
       </section>
