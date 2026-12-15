@@ -30,10 +30,10 @@ export function AboutPageClient() {
             About Us
           </h1>
           <p className="text-sm sm:text-base leading-relaxed text-[#4b524d]">
-            Sri Balaji Kirana and General Store has been serving customers around Budhavilas, Kama, and Jadirgutta with everyday groceries, snacks, beverages, household essentials, and more. We believe good service starts with knowing our customers. That&apos;s why we focus on fair prices, fresh stock, and quick, reliable delivery right to your door.
+            Sri Balaji Kirana and General Store has been serving customers around <strong>Bhudevi Hills, Jagadgirigutta</strong> with everyday groceries, snacks, beverages, household essentials, and more. We believe good service starts with knowing our customers — that&apos;s why we focus on fair prices, fresh stock, and quick, reliable delivery right to your door.
           </p>
           <p className="text-sm leading-relaxed text-[#5c635e]">
-            Whether you are stocking up on monthly essentials or just need something in a hurry, we are here to make grocery shopping smile, online or on WhatsApp.
+            Whether you&apos;re stocking up on monthly essentials or just need something in a hurry, we&apos;re here to make grocery shopping simple — online or on WhatsApp.
           </p>
           <div className="pt-2">
             <Button asChild>
