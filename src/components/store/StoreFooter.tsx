@@ -168,7 +168,7 @@ export function StoreFooter() {
       <div className="border-t border-white/10 bg-[#113b28]">
         <div className="mx-auto max-w-7xl px-4 py-3 text-center text-xs text-[#e4dcc8] sm:px-6">
           <strong className="text-[#e5c158]">Free delivery on orders above ₹499.</strong>{" "}
-          We deliver around Budhavilas, Jadirgutta — for orders of ₹499 or less, a delivery fee of ₹30 applies (Cash on Delivery).
+          We deliver around Bhudevi Hills, Jagadgirigutta — for orders of ₹499 or less, a delivery fee of ₹30 applies (Cash on Delivery).
         </div>
       </div>
 
