@@ -42,7 +42,7 @@ export function StoreHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#d4a017]/30 surface-glass">
+    <header className="sticky top-0 z-50 border-b border-[#e5e7eb] bg-white shadow-xs">
       {/* Top Announcement & Store Hours Strip */}
       <div className="bg-gradient-to-r from-[#0d3322] via-[#14452f] to-[#0f3d2e] text-[#faf6ec] text-xs border-b border-[#d4a017]/25">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
