@@ -60,6 +60,10 @@ export function CartPageClient() {
     useState<FulfillmentType>("delivery");
   const [deliveryAddress, setDeliveryAddress] = useState("");
   const [notes, setNotes] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "razorpay_demo">("cod");
+  const [razorpayDemoOpen, setRazorpayDemoOpen] = useState(false);
+  const [razorpayProcessing, setRazorpayProcessing] = useState(false);
+  const [razorpayPaymentId, setRazorpayPaymentId] = useState<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -371,6 +375,39 @@ export function CartPageClient() {
               </div>
             </div>
 
+            {/* Payment Method Selection */}
+            <div className="space-y-2 border-t border-[#f2ece0] pt-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#14452f]">
+                Payment Method
+              </p>
+              <div className="grid grid-cols-1 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPaymentMethod("cod")}
+                  className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition cursor-pointer ${
+                    paymentMethod === "cod"
+                      ? "border-[#14452f] bg-[#eef5ec] text-[#14452f]"
+                      : "border-[#e4dcc8] bg-white text-[#4b524d] hover:bg-[#faf6ec]"
+                  }`}
+                >
+                  <span>Pay on Delivery (Cash / UPI)</span>
+                  {paymentMethod === "cod" && <CheckCircle2 className="h-4 w-4 text-[#14452f]" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPaymentMethod("razorpay_demo")}
+                  className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition cursor-pointer ${
+                    paymentMethod === "razorpay_demo"
+                      ? "border-[#1d4ed8] bg-[#eff6ff] text-[#1e40af]"
+                      : "border-[#e4dcc8] bg-white text-[#4b524d] hover:bg-[#faf6ec]"
+                  }`}
+                >
+                  <span>Online Payment through Razorpay (Demo)</span>
+                  {paymentMethod === "razorpay_demo" && <CheckCircle2 className="h-4 w-4 text-[#1d4ed8]" />}
+                </button>
+              </div>
+            </div>
+
             {!settings.is_online ? (
               <div className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-800 space-y-1">
                 <p className="font-bold">WhatsApp Ordering Disabled</p>
@@ -383,9 +420,18 @@ export function CartPageClient() {
                 variant="whatsapp"
                 className="w-full rounded-xl"
                 disabled={!canCheckout}
-                onClick={handleOpenCheckout}
+                onClick={() => {
+                  if (paymentMethod === "razorpay_demo" && !razorpayPaymentId) {
+                    setRazorpayDemoOpen(true);
+                  } else {
+                    handleOpenCheckout();
+                  }
+                }}
               >
                 <MessageCircle className="h-5 w-5" />
+                {paymentMethod === "razorpay_demo" && !razorpayPaymentId
+                  ? "Pay Online (Razorpay Demo)"
+                  : "Proceed to WhatsApp Order"}
                 Order via WhatsApp
               </Button>
             )}
@@ -664,6 +710,79 @@ export function CartPageClient() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Razorpay Demo Payment Dialog */}
+      <Dialog open={razorpayDemoOpen} onOpenChange={setRazorpayDemoOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-[#1e40af]">
+              Razorpay Checkout (Demo)
+            </DialogTitle>
+            <DialogDescription>
+              Simulated online payment for {settings.shop_name}. No real money is charged.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-2">
+            <div className="rounded-xl border border-[#bfdbfe] bg-[#eff6ff] p-4 flex items-center justify-between">
+              <span className="text-sm font-medium text-[#1e3a8a]">Payable Amount</span>
+              <span className="text-xl font-extrabold text-[#1e40af]">
+                {formatINR(cartTotalAmount + (cartTotalAmount > 499 ? 0 : 30))}
+              </span>
+            </div>
+
+            <div className="space-y-2 text-xs text-[#4b524d]">
+              <p className="font-semibold text-[#111827]">Supported Demo Methods:</p>
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] py-2 font-medium">UPI / QR</div>
+                <div className="rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] py-2 font-medium">Cards</div>
+                <div className="rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] py-2 font-medium">Netbanking</div>
+              </div>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setRazorpayDemoOpen(false)}
+              disabled={razorpayProcessing}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white"
+              disabled={razorpayProcessing}
+              onClick={() => {
+                setRazorpayProcessing(true);
+                setTimeout(() => {
+                  const demoId = `rzp_demo_${Date.now().toString(36)}`;
+                  setRazorpayPaymentId(demoId);
+                  setNotes((prev) =>
+                    prev
+                      ? `${prev}\n[Payment: Razorpay Demo Paid - ${demoId}]`
+                      : `[Payment: Razorpay Demo Paid - ${demoId}]`
+                  );
+                  setRazorpayProcessing(false);
+                  setRazorpayDemoOpen(false);
+                  toast.success(`Demo Payment Successful! ID: ${demoId}`);
+                  handleOpenCheckout();
+                }, 800);
+              }}
+            >
+              {razorpayProcessing ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Processing Demo...
+                </>
+              ) : (
+                `Pay ${formatINR(cartTotalAmount + (cartTotalAmount > 499 ? 0 : 30))} (Demo)`
+              )}
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>
