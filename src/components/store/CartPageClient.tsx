@@ -759,12 +759,12 @@ export function CartPageClient() {
               onClick={() => {
                 setRazorpayProcessing(true);
                 setTimeout(() => {
-                  const demoId = `rzp_demo_${Date.now().toString(36)}`;
+                  const demoId = `TXN${Date.now().toString(36).toUpperCase()}`;
+                  const paidAmount = formatINR(cartTotalAmount + (cartTotalAmount > 499 ? 0 : 30));
+                  const paymentNote = `Amount ${paidAmount} paid through Online Payment. Transaction ID: ${demoId}`;
                   setRazorpayPaymentId(demoId);
                   setNotes((prev) =>
-                    prev
-                      ? `${prev}\n[Payment: Razorpay Demo Paid - ${demoId}]`
-                      : `[Payment: Razorpay Demo Paid - ${demoId}]`
+                    prev ? `${prev}\n${paymentNote}` : paymentNote
                   );
                   setRazorpayProcessing(false);
                   setRazorpayDemoOpen(false);
