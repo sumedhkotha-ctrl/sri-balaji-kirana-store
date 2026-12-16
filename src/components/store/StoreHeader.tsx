@@ -74,7 +74,7 @@ export function StoreHeader() {
         >
           <BalajiBranding
             shopName={settings.shop_name}
-            tagline={settings.tagline}
+            tagline="Bhudevi Hills, Jagadgirigutta"
             imageUrl={settings.balaji_image_url || settings.logo_url}
             variant="header"
           />
