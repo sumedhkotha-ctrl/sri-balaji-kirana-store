@@ -173,7 +173,7 @@ export function StoreFooter() {
       </div>
 
       {/* Bottom Copyright Bar */}
-      <div className="border-t border-white/10 bg-[#0f3624]">
+      <div className="border-t border-white/10 bg-[#0f3624] pb-20 md:pb-0">
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-2 px-4 py-4 text-xs text-[#c9bfa4] sm:px-6">
           <p>
             © {new Date().getFullYear()} {settings.shop_name}. All rights reserved.

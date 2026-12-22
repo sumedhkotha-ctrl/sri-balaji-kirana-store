@@ -43,6 +43,7 @@ export interface Product {
   unit: string;
   stock_quantity: number;
   min_stock_level: number;
+  max_order_qty?: number | null;
   is_available: boolean;
   is_featured: boolean;
   is_special_offer: boolean;

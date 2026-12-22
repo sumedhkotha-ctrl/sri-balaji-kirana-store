@@ -114,17 +114,17 @@ export function ProductsCatalogClient() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
+    <div className="mx-auto max-w-7xl px-3 py-5 sm:px-6 sm:py-8 space-y-4 sm:space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#926c0c]">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#926c0c]">
             Sri Balaji Kirana Catalogue
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-[#14452f]">
+          <h1 className="mt-0.5 sm:mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#14452f]">
             All Grocery Products
           </h1>
-          <p className="mt-1 text-sm text-[#5c635e]">
+          <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-[#5c635e]">
             Showing {filteredProducts.length} of {products.length} products
           </p>
         </div>
@@ -144,10 +144,10 @@ export function ProductsCatalogClient() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-2xl border border-[#e4dcc8] bg-white p-4 shadow-xs space-y-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-center">
+      <div className="rounded-2xl border border-[#e4dcc8] bg-white p-3 sm:p-4 shadow-xs space-y-3 sm:space-y-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-12 md:items-center">
           {/* Search Input */}
-          <div className="relative md:col-span-5">
+          <div className="relative col-span-2 md:col-span-5">
             <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#5c635e]" />
             <input
               type="search"
@@ -160,14 +160,14 @@ export function ProductsCatalogClient() {
           </div>
 
           {/* Category Dropdown */}
-          <div className="md:col-span-3">
+          <div className="col-span-1 md:col-span-3">
             <div className="relative">
-              <SlidersHorizontal className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#5c635e]" />
+              <SlidersHorizontal className="pointer-events-none absolute left-2.5 sm:left-3 top-3 h-4 w-4 text-[#5c635e]" />
               <select
                 aria-label="Filter by category"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="h-10 w-full rounded-xl border border-[#d9ceb4] bg-white pl-9 pr-3 text-sm text-[#1f2421] focus:border-[#14452f] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#d9ceb4] bg-white pl-8 sm:pl-9 pr-2 sm:pr-3 text-xs sm:text-sm text-[#1f2421] focus:border-[#14452f] focus:outline-none"
               >
                 <option value="all">All Categories</option>
                 {categories.map((cat) => (
@@ -180,14 +180,14 @@ export function ProductsCatalogClient() {
           </div>
 
           {/* Sort Dropdown */}
-          <div className="md:col-span-2">
+          <div className="col-span-1 md:col-span-2">
             <div className="relative">
-              <ArrowUpDown className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#5c635e]" />
+              <ArrowUpDown className="pointer-events-none absolute left-2.5 sm:left-3 top-3 h-4 w-4 text-[#5c635e]" />
               <select
                 aria-label="Sort products"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="h-10 w-full rounded-xl border border-[#d9ceb4] bg-white pl-9 pr-3 text-sm text-[#1f2421] focus:border-[#14452f] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#d9ceb4] bg-white pl-8 sm:pl-9 pr-2 sm:pr-3 text-xs sm:text-sm text-[#1f2421] focus:border-[#14452f] focus:outline-none"
               >
                 <option value="newest">Newest First</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -199,7 +199,7 @@ export function ProductsCatalogClient() {
           </div>
 
           {/* Available Only Switch */}
-          <div className="md:col-span-2 flex items-center justify-between md:justify-end gap-2 rounded-xl border border-[#f2ece0] bg-[#faf6ec]/70 px-3 py-2">
+          <div className="col-span-2 md:col-span-2 flex items-center justify-between md:justify-end gap-2 rounded-xl border border-[#f2ece0] bg-[#faf6ec]/70 px-3 py-2">
             <label
               htmlFor="available-only-toggle"
               className="text-xs font-semibold text-[#14452f] cursor-pointer"
@@ -216,7 +216,7 @@ export function ProductsCatalogClient() {
 
         {/* Category Quick Pills */}
         {categories.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
@@ -264,7 +264,7 @@ export function ProductsCatalogClient() {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

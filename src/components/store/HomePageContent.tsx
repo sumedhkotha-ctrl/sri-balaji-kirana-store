@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { BalajiBranding } from "@/components/brand/BalajiBranding";
 import { useStore } from "@/components/providers/StoreProvider";
+import { HeroVideoBackground } from "@/components/store/HeroVideoBackground";
 import { ProductCard } from "@/components/store/ProductCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -56,38 +57,33 @@ export function HomePageContent() {
   );
 
   return (
-    <div className="space-y-16 pb-20">
+    <div className="space-y-10 sm:space-y-16 pb-16 sm:pb-20">
       {/* 1. HERO SECTION (Full-bleed video background with text overlay) */}
-      <section className="relative flex min-h-[500px] lg:min-h-[560px] items-center overflow-hidden bg-[#143628] text-white">
+      <section className="relative flex min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] items-center overflow-hidden bg-[#143628] text-white">
         {/* Background Video */}
-        <video
-          src="/videos/hero-grocery.mp4"
-          poster="/images/hero-kirana.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 h-full w-full object-cover"
+        <HeroVideoBackground
+          videoSrc="/videos/hero-grocery.mp4"
+          posterSrc="/images/hero-kirana.jpg"
         />
         {/* Dark Organic Olive Gradient Overlay */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#143628]/95 via-[#182c22]/80 to-[#143628]/20"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#143628]/90 via-[#143628]/80 to-[#143628]/95 sm:bg-gradient-to-r sm:from-[#143628]/95 sm:via-[#182c22]/80 sm:to-[#143628]/25"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-9 sm:px-6 sm:py-14 lg:py-20">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="max-w-xl space-y-5"
+            className="max-w-xl space-y-4 sm:space-y-5"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#143628]/75 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-white">
               <Sparkles className="h-3.5 w-3.5 text-[#f3cf68]" />
               <span>Your Neighborhood Kirana Store</span>
             </div>
 
-            <h1 className="font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl leading-[1.12]">
+            <h1 className="font-serif text-[28px] sm:text-5xl font-bold tracking-tight text-white leading-[1.15] sm:leading-[1.12]">
               Your Everyday Groceries, Delivered to Your Door
             </h1>
 
@@ -96,16 +92,16 @@ export function HomePageContent() {
               {settings.tagline}
             </p>
 
-            <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/30 px-4 py-2 text-xs font-bold tracking-wide text-white backdrop-blur-xs">
-              <Truck className="h-4 w-4 text-[#f3cf68]" />
+            <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/45 px-3.5 py-2 text-[11px] sm:text-xs font-bold tracking-wide text-white">
+              <Truck className="h-4 w-4 shrink-0 text-[#f3cf68]" />
               <span>FREE DELIVERY ON ORDERS ABOVE ₹499/-</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <Button
                 asChild
                 size="lg"
-                className="rounded-xl bg-[#1B4332] px-6 text-white hover:bg-[#143628] border border-white/15"
+                className="w-full sm:w-auto rounded-xl bg-[#1B4332] px-4 sm:px-6 text-white hover:bg-[#143628] border border-white/15"
               >
                 <Link href="/products">
                   Shop Now
@@ -116,7 +112,7 @@ export function HomePageContent() {
                 asChild
                 size="lg"
                 variant="whatsapp"
-                className="rounded-xl px-6"
+                className="w-full sm:w-auto rounded-xl px-4 sm:px-6"
               >
                 <a
                   href={quickWhatsAppUrl}
@@ -124,12 +120,12 @@ export function HomePageContent() {
                   rel="noopener noreferrer"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Order on WhatsApp
+                  WhatsApp
                 </a>
               </Button>
             </div>
 
-            <div className="inline-flex items-center gap-3 rounded-xl border border-white/15 bg-black/25 px-4 py-2.5 text-xs text-white/90 backdrop-blur-xs">
+            <div className="inline-flex items-center gap-3 rounded-xl border border-white/15 bg-black/45 px-4 py-2.5 text-xs text-white/90">
               <BadgeCheck className="h-4 w-4 text-[#f3cf68]" />
               <div>
                 <p className="text-[11px] text-white/70">Everyday Essentials</p>
@@ -144,21 +140,21 @@ export function HomePageContent() {
 
       {/* 2. FEATURED CATEGORIES */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div className="flex items-end justify-between gap-3 mb-5 sm:mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#926c0c]">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#926c0c]">
               Shop by Aisle
             </p>
-            <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#14452f]">
-              Featured Grocery Categories
+            <h2 className="mt-0.5 sm:mt-1 font-serif text-xl sm:text-3xl font-bold text-[#14452f]">
+              Featured Categories
             </h2>
           </div>
           <Link
             href="/categories"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14452f] hover:text-[#926c0c]"
+            className="inline-flex shrink-0 items-center gap-1 text-xs sm:text-sm font-semibold text-[#14452f] hover:text-[#926c0c]"
           >
-            View All {categories.length} Categories
-            <ArrowRight className="h-4 w-4" />
+            View All
+            <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </Link>
         </div>
 
@@ -167,7 +163,7 @@ export function HomePageContent() {
             Categories will appear here once added in the Admin Dashboard or seeded in Supabase.
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 md:grid-cols-4">
             {featuredCategories.map((cat) => (
               <Link
                 key={cat.id}
@@ -200,22 +196,22 @@ export function HomePageContent() {
       </section>
 
       {/* 3. POPULAR PRODUCTS */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <section className="mx-auto max-w-7xl px-3 sm:px-6">
+        <div className="flex items-end justify-between gap-3 mb-5 sm:mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#926c0c]">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#926c0c]">
               Customer Favourites
             </p>
-            <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#14452f]">
+            <h2 className="mt-0.5 sm:mt-1 font-serif text-xl sm:text-3xl font-bold text-[#14452f]">
               Popular Kirana Staples
             </h2>
           </div>
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14452f] hover:text-[#926c0c]"
+            className="inline-flex shrink-0 items-center gap-1 text-xs sm:text-sm font-semibold text-[#14452f] hover:text-[#926c0c]"
           >
-            Browse All Products
-            <ArrowRight className="h-4 w-4" />
+            Browse All
+            <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </Link>
         </div>
 
@@ -224,7 +220,7 @@ export function HomePageContent() {
             No products found yet. Add grocery items from the Admin Dashboard.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {displayPopular.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -234,28 +230,28 @@ export function HomePageContent() {
 
       {/* 4. SPECIAL OFFERS SECTION */}
       {specialOfferProducts.length > 0 && (
-        <section className="bg-[#f5edd6]/70 border-y border-[#e4dcc8] py-14">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <section className="bg-[#f5edd6]/70 border-y border-[#e4dcc8] py-10 sm:py-14">
+          <div className="mx-auto max-w-7xl px-3 sm:px-6">
+            <div className="flex items-end justify-between gap-3 mb-5 sm:mb-8">
               <div>
-                <Badge variant="gold" className="mb-2">
+                <Badge variant="gold" className="mb-1.5 sm:mb-2">
                   <Tag className="h-3.5 w-3.5" />
                   Savings & Value Packs
                 </Badge>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#14452f]">
+                <h2 className="font-serif text-xl sm:text-3xl font-bold text-[#14452f]">
                   Special Offers Today
                 </h2>
               </div>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14452f] hover:text-[#926c0c]"
+                className="inline-flex shrink-0 items-center gap-1 text-xs sm:text-sm font-semibold text-[#14452f] hover:text-[#926c0c]"
               >
                 See All Deals
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {specialOfferProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -266,25 +262,25 @@ export function HomePageContent() {
 
       {/* 5. NEWLY ADDED PRODUCTS */}
       {newlyAddedProducts.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <section className="mx-auto max-w-7xl px-3 sm:px-6">
+          <div className="flex items-end justify-between gap-3 mb-5 sm:mb-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#926c0c]">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#926c0c]">
                 Fresh Arrivals
               </p>
-              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#14452f]">
-                Newly Added to Our Shelves
+              <h2 className="mt-0.5 sm:mt-1 font-serif text-xl sm:text-3xl font-bold text-[#14452f]">
+                Newly Added
               </h2>
             </div>
             <Link
               href="/products?sort=newest"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14452f] hover:text-[#926c0c]"
+              className="inline-flex shrink-0 items-center gap-1 text-xs sm:text-sm font-semibold text-[#14452f] hover:text-[#926c0c]"
             >
               View Newest
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {newlyAddedProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -293,21 +289,21 @@ export function HomePageContent() {
       )}
 
       {/* 6. HOW ORDERING WORKS */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="card-3d rounded-3xl p-8 sm:p-12 space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
+      <section className="mx-auto max-w-7xl px-3 sm:px-6">
+        <div className="card-3d rounded-3xl p-5 sm:p-12 space-y-6 sm:space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-1.5 sm:space-y-2">
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b45309]">
               Neighborhood Grocery Shopping
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#14452f]">
+            <h2 className="font-serif text-xl sm:text-3xl font-bold text-[#14452f]">
               How Ordering Works
             </h2>
-            <p className="text-sm text-[#5c635e]">
+            <p className="text-xs sm:text-sm text-[#5c635e]">
               Simple, fast, and made for how our neighborhood actually shops.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             <div className="card-3d rounded-2xl p-6 space-y-3 bg-gradient-to-b from-[#fffdf8] to-[#faf6ec]">
               <div className="flex items-center justify-between">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#14452f] to-[#0d3322] text-[#f3cf68] shadow-md">
@@ -373,18 +369,18 @@ export function HomePageContent() {
       </section>
 
       {/* 7. WHY CHOOSE US */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="card-3d rounded-3xl p-8 sm:p-12">
-          <div className="text-center max-w-2xl mx-auto mb-10">
+      <section className="mx-auto max-w-7xl px-3 sm:px-6">
+        <div className="card-3d rounded-3xl p-5 sm:p-12">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b45309]">
               Our Promise
             </p>
-            <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#14452f]">
+            <h2 className="mt-1 font-serif text-xl sm:text-3xl font-bold text-[#14452f]">
               Why Neighbourhood Families Trust {settings.shop_name}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {[
               {
                 icon: ShieldCheck,
@@ -433,8 +429,8 @@ export function HomePageContent() {
       </section>
 
       {/* 8. CONTACT & WHATSAPP INFO */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="card-3d-dark grid grid-cols-1 gap-6 overflow-hidden rounded-3xl p-8 sm:p-10 text-[#faf6ec] lg:grid-cols-12 lg:items-center">
+      <section className="mx-auto max-w-7xl px-3 sm:px-6">
+        <div className="card-3d-dark grid grid-cols-1 gap-5 sm:gap-6 overflow-hidden rounded-3xl p-6 sm:p-10 text-[#faf6ec] lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-8 space-y-4">
             <Badge variant="gold">Visit or Order Today</Badge>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold">

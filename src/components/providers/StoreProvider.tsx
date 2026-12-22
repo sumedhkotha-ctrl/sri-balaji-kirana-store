@@ -268,14 +268,26 @@ export function StoreProvider({
       const currentQty = existing ? existing.quantity : 0;
       const nextQty = currentQty + quantity;
 
-      if (nextQty > product.stock_quantity) {
-        toast.warning(
-          `Only ${product.stock_quantity} ${product.unit} available in stock for ${product.name}.`
-        );
-        if (currentQty >= product.stock_quantity) return;
+      const hasCustomerLimit =
+        product.max_order_qty != null && product.max_order_qty > 0;
+      const effectiveMax = hasCustomerLimit
+        ? Math.min(product.stock_quantity, product.max_order_qty as number)
+        : product.stock_quantity;
+
+      if (nextQty > effectiveMax) {
+        if (hasCustomerLimit && (product.max_order_qty as number) <= product.stock_quantity) {
+          toast.warning(
+            `Maximum ${product.max_order_qty} per customer allowed for ${product.name}.`
+          );
+        } else {
+          toast.warning(
+            `Only ${product.stock_quantity} ${product.unit} available in stock for ${product.name}.`
+          );
+        }
+        if (currentQty >= effectiveMax) return;
       }
 
-      const clampedQty = Math.min(nextQty, product.stock_quantity);
+      const clampedQty = Math.min(nextQty, effectiveMax);
 
       if (existing) {
         toast.success(`Updated ${product.name} (${clampedQty})`);
@@ -333,9 +345,19 @@ export function StoreProvider({
           if (item.productId !== productId) return item;
           const liveProduct = products.find((p) => p.id === productId);
           const maxStock = liveProduct ? liveProduct.stock_quantity : item.maxStock;
-          if (quantity > maxStock) {
-            toast.warning(`Maximum ${maxStock} available in stock.`);
-            return { ...item, quantity: maxStock, maxStock };
+          const customerLimit =
+            liveProduct?.max_order_qty != null && liveProduct.max_order_qty > 0
+              ? liveProduct.max_order_qty
+              : null;
+          const effectiveMax =
+            customerLimit != null ? Math.min(maxStock, customerLimit) : maxStock;
+          if (quantity > effectiveMax) {
+            if (customerLimit != null && customerLimit <= maxStock) {
+              toast.warning(`Maximum ${customerLimit} per customer allowed.`);
+            } else {
+              toast.warning(`Maximum ${maxStock} available in stock.`);
+            }
+            return { ...item, quantity: effectiveMax, maxStock };
           }
           return { ...item, quantity, maxStock };
         })

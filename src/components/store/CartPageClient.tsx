@@ -430,9 +430,8 @@ export function CartPageClient() {
               >
                 <MessageCircle className="h-5 w-5" />
                 {paymentMethod === "razorpay_demo" && !razorpayPaymentId
-                  ? "Pay Online"
-                  : "Proceed to Order"}
-                Order via WhatsApp
+                  ? "Pay Online & Order"
+                  : "Order via WhatsApp"}
               </Button>
             )}
 
@@ -441,6 +440,41 @@ export function CartPageClient() {
               send the pre-filled message in WhatsApp and the shop owner confirms it.
             </p>
           </aside>
+
+          {/* Sticky Mobile Bottom Checkout Bar */}
+          {settings.is_online && (
+            <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#e4dcc8] bg-white/95 backdrop-blur-md px-4 py-3 shadow-[0_-8px_24px_-6px_rgba(20,69,47,0.15)] lg:hidden pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+              <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-medium text-[#5c635e]">
+                    Total ({totalCartItems} {totalCartItems === 1 ? "item" : "items"})
+                  </p>
+                  <p className="font-numeric text-lg font-extrabold text-[#14452f]">
+                    {formatINR(cartTotalAmount + (cartTotalAmount > 499 ? 0 : 30))}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="whatsapp"
+                  className="rounded-xl px-5"
+                  disabled={!canCheckout}
+                  onClick={() => {
+                    if (paymentMethod === "razorpay_demo" && !razorpayPaymentId) {
+                      setRazorpayDemoOpen(true);
+                    } else {
+                      handleOpenCheckout();
+                    }
+                  }}
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {paymentMethod === "razorpay_demo" && !razorpayPaymentId
+                    ? "Pay Online"
+                    : "Order Now"}
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 

@@ -51,6 +51,7 @@ interface ProductFormState {
   unitType: "kg" | "grams" | "piece" | "custom";
   stock_quantity: string;
   min_stock_level: string;
+  max_order_qty: string;
   is_available: boolean;
   is_featured: boolean;
   is_special_offer: boolean;
@@ -124,6 +125,7 @@ export function ProductsManagerClient({
     unitType: "kg",
     stock_quantity: "20",
     min_stock_level: "5",
+    max_order_qty: "",
     is_available: true,
     is_featured: false,
     is_special_offer: false,
@@ -152,6 +154,8 @@ export function ProductsManagerClient({
       unitType,
       stock_quantity: String(product.stock_quantity),
       min_stock_level: String(product.min_stock_level),
+      max_order_qty:
+        product.max_order_qty != null ? String(product.max_order_qty) : "",
       is_available: product.is_available,
       is_featured: product.is_featured,
       is_special_offer: product.is_special_offer,
@@ -188,6 +192,9 @@ export function ProductsManagerClient({
       unit: form.unit,
       stock_quantity: Number(form.stock_quantity),
       min_stock_level: Number(form.min_stock_level),
+      max_order_qty: form.max_order_qty.trim()
+        ? Number(form.max_order_qty)
+        : null,
       is_available: form.is_available,
       is_featured: form.is_featured,
       is_special_offer: form.is_special_offer,
@@ -578,6 +585,21 @@ export function ProductsManagerClient({
                   value={form.min_stock_level}
                   onChange={(e) =>
                     setForm({ ...form, min_stock_level: e.target.value })
+                  }
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#14452f]">
+                  Max Qty Per Customer (Optional)
+                </label>
+                <Input
+                  type="number"
+                  min="1"
+                  placeholder="Unlimited"
+                  value={form.max_order_qty}
+                  onChange={(e) =>
+                    setForm({ ...form, max_order_qty: e.target.value })
                   }
                 />
               </div>

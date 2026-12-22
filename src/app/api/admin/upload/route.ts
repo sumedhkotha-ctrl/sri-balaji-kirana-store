@@ -12,6 +12,15 @@ const ALLOWED_TYPES = new Set([
   "image/webp",
 ]);
 
+const MIME_TO_EXT: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/jpg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
+
+const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
 const ALLOWED_FOLDERS = new Set(["products", "categories", "branding"]);
 
 export async function POST(request: Request) {
@@ -41,7 +50,21 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "No image file provided" }, { status: 400 });
     }
 
-    const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
+    if (!ALLOWED_TYPES.has(file.type)) {
+      return NextResponse.json(
+        { error: "Unsupported file type. Please upload a JPEG, PNG, or WebP image." },
+        { status: 400 }
+      );
+    }
+
+    if (file.size <= 0 || file.size > MAX_FILE_SIZE_BYTES) {
+      return NextResponse.json(
+        { error: "Image must be between 1 byte and 5 MB." },
+        { status: 400 }
+      );
+    }
+
+    const ext = MIME_TO_EXT[file.type] ?? "jpg";
     const filePath = `${folder}/${Date.now()}-${Math.random()
       .toString(36)
       .slice(2, 8)}.${ext}`;

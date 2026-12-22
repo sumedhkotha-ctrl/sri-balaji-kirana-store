@@ -37,6 +37,44 @@ const createOrderSchema = z
     }
   });
 
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 10;
+const orderRateLimitBuckets = new Map<string, number[]>();
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    return forwarded.split(",")[0]?.trim() || "unknown";
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function isOrderRateLimited(ip: string, now = Date.now()): boolean {
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const recent = (orderRateLimitBuckets.get(ip) ?? []).filter(
+    (ts) => ts > windowStart
+  );
+
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    orderRateLimitBuckets.set(ip, recent);
+    return true;
+  }
+
+  recent.push(now);
+  orderRateLimitBuckets.set(ip, recent);
+
+  // Prune stale IP entries occasionally to keep memory bounded
+  if (orderRateLimitBuckets.size > 1000) {
+    for (const [key, timestamps] of orderRateLimitBuckets.entries()) {
+      if (timestamps.every((ts) => ts <= windowStart)) {
+        orderRateLimitBuckets.delete(key);
+      }
+    }
+  }
+
+  return false;
+}
+
 function generateOrderNumber(): string {
   const now = new Date();
   const y = now.getFullYear();
@@ -48,6 +86,17 @@ function generateOrderNumber(): string {
 
 export async function POST(request: Request) {
   try {
+    const clientIp = getClientIp(request);
+    if (isOrderRateLimited(clientIp)) {
+      return NextResponse.json(
+        { error: "Too many order requests. Please wait a minute and try again." },
+        {
+          status: 429,
+          headers: { "Retry-After": "60" },
+        }
+      );
+    }
+
     const body = await request.json();
     const parsed = createOrderSchema.safeParse(body);
 
@@ -156,6 +205,17 @@ export async function POST(request: Request) {
       if (quantity > product.stock_quantity) {
         validationErrors.push(
           `Only ${product.stock_quantity} ${product.unit} available in stock for ${product.name}.`
+        );
+        continue;
+      }
+
+      if (
+        product.max_order_qty != null &&
+        product.max_order_qty > 0 &&
+        quantity > product.max_order_qty
+      ) {
+        validationErrors.push(
+          `Maximum ${product.max_order_qty} per customer allowed for ${product.name}.`
         );
         continue;
       }

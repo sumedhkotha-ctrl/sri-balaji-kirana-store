@@ -43,7 +43,7 @@ export function CategoriesPageClient() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((cat) => {
             const count = countsByCategoryId.get(cat.id) ?? 0;
             return (
@@ -52,31 +52,31 @@ export function CategoriesPageClient() {
                 href={`/products?category=${encodeURIComponent(cat.slug)}`}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#e4dcc8] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#d4a017] hover:shadow-md"
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#f5edd6]">
+                <div className="relative aspect-[4/3] sm:aspect-[16/9] w-full overflow-hidden bg-[#f5edd6]">
                   <Image
                     src={cat.image_url || "/images/hero-kirana.jpg"}
                     alt={cat.name}
                     fill
                     loading="lazy"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#14452f] shadow-xs">
+                  <div className="absolute right-2 top-2 sm:right-3 sm:top-3 rounded-full bg-white/95 px-2 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-bold text-[#14452f] shadow-xs">
                     {count} {count === 1 ? "item" : "items"}
                   </div>
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h2 className="text-lg font-bold text-[#14452f] group-hover:text-[#926c0c] transition-colors">
+                <div className="flex flex-1 flex-col p-3 sm:p-5">
+                  <h2 className="text-sm sm:text-lg font-bold text-[#14452f] group-hover:text-[#926c0c] transition-colors line-clamp-1">
                     {cat.name}
                   </h2>
                   {cat.description && (
-                    <p className="mt-1.5 text-sm text-[#5c635e] line-clamp-2">
+                    <p className="mt-1 hidden sm:line-clamp-2 text-sm text-[#5c635e]">
                       {cat.description}
                     </p>
                   )}
-                  <div className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#14452f]">
-                    Browse {cat.name}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <div className="mt-auto pt-2 sm:pt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#14452f]">
+                    Browse
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
               </Link>

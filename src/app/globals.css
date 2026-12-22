@@ -42,12 +42,53 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-numeric {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-3d {
+  background-color: #ffffff;
+  border: 1px solid #e4dcc8;
+  box-shadow:
+    0 2px 6px -1px rgba(20, 69, 47, 0.06),
+    0 8px 20px -6px rgba(20, 69, 47, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-3d:hover {
+  border-color: rgba(212, 160, 23, 0.65);
+  box-shadow:
+    0 4px 10px -2px rgba(20, 69, 47, 0.08),
+    0 14px 28px -8px rgba(20, 69, 47, 0.14);
+}
+
+.card-3d-dark {
+  background: linear-gradient(135deg, #14452f 0%, #0f3624 55%, #0a2418 100%);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  box-shadow:
+    0 14px 32px -10px rgba(10, 36, 24, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Hide scrollbars for horizontal pill scrollers on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom subtle scrollbars */

@@ -30,7 +30,7 @@ export default async function StoreLayout({
       initialProducts={products}
       isConfigured={isConfigured}
     >
-      <div className="relative flex min-h-screen flex-col bg-[#F8F9FA]">
+      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#F8F9FA]">
         <StoreHeader />
         <OfflineNoticeBanner />
         <main className="relative z-10 flex-1">{children}</main>
